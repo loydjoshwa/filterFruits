@@ -17,7 +17,15 @@ const Child = () => {
   const [search,setSearch]= useState("")
   const [store,setStore]=useState("")
 
-  const filteredFruits= fruits.filter((f)=>f.fruit.toLowerCase().includes(store.toLowerCase()))
+  const filteredFruits= fruits.filter((f)=>{
+    const query = store.toLowerCase();
+    if(!isNaN(query)&&query!==""){
+      return f.price.toString().includes(query)
+    }
+    return f.fruit.toLowerCase().includes(query)
+  })
+
+
   const handleButton = (e)=>{
     e.preventDefault();
     
