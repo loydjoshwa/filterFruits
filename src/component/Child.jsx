@@ -20,7 +20,9 @@ const Child = () => {
   const filteredFruits= fruits.filter((f)=>f.fruit.toLowerCase().includes(store.toLowerCase()))
   const handleButton = (e)=>{
     e.preventDefault();
+    
     if(search.trim()==="") return;
+    
     setStore(search)
     
   }
@@ -31,11 +33,16 @@ const Child = () => {
         <input type="text" onChange={(e)=>setSearch(e.target.value)} placeholder='Search' name='box' />
         <button onClick={handleButton}>search</button>
       </form>
+      {store&&filteredFruits.length===0? (
+      <p>fruits not found</p>):
       <ul>
         {filteredFruits.map((fru,i)=>(
           <li key={i}>{fru.fruit}-{fru.price}</li>
+          
         ))}
+       
       </ul>
+}
       
     </div>
   )
